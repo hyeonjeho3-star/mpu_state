@@ -1,0 +1,2153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>밀러블 폴리우레탄 타이밍벨트 Tooth 크랙 방지 종합 연구</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #8b5cf6;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg-light: #f8fafc;
+            --bg-card: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans KR', sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--bg-light);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        /* Navigation */
+        .nav {
+            position: sticky;
+            top: 0;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            z-index: 100;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            padding: 0 1rem;
+        }
+
+        .nav-item {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .nav-item:hover {
+            color: var(--primary);
+            background: var(--bg-light);
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+        }
+
+        .card h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        .card h3 {
+            color: var(--text-primary);
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        /* Executive Summary */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .summary-item {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .summary-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.9;
+        }
+
+        .summary-item p {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        /* Comparison Table */
+        .comparison-table {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--bg-light);
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        tr:hover {
+            background: var(--bg-light);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin: 1.5rem 0;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .progress-bar {
+            height: 30px;
+            background: var(--bg-light);
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            transition: width 1s ease;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 0.75rem 1.5rem;
+            background: var(--bg-light);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .tab:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Alert Box */
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            border-color: var(--success);
+            color: #065f46;
+        }
+
+        .alert-warning {
+            background: #fef3c7;
+            border-color: var(--warning);
+            color: #92400e;
+        }
+
+        .alert-danger {
+            background: #fee2e2;
+            border-color: var(--danger);
+            color: #991b1b;
+        }
+
+        .alert-info {
+            background: #dbeafe;
+            border-color: var(--primary);
+            color: #1e40af;
+        }
+
+        /* Formula */
+        .formula {
+            background: #f1f5f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 1rem 0;
+            border-left: 4px solid var(--secondary);
+            overflow-x: auto;
+        }
+
+        /* List Styles */
+        ul, ol {
+            margin-left: 2rem;
+            margin-top: 0.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Chart Container */
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin: 2rem 0;
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 250px;
+            padding: 1rem;
+        }
+
+        .bar {
+            flex: 1;
+            margin: 0 10px;
+            background: linear-gradient(to top, var(--primary), var(--secondary));
+            border-radius: 8px 8px 0 0;
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .bar:hover {
+            opacity: 0.8;
+            transform: translateY(-5px);
+        }
+
+        .bar-label {
+            position: absolute;
+            bottom: -30px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .bar-value {
+            position: absolute;
+            top: -25px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Implementation Steps */
+        .step {
+            display: flex;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: var(--bg-light);
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .step-number {
+            min-width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .step-content h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Toggle Section */
+        .toggle-section {
+            margin: 1rem 0;
+        }
+
+        .toggle-header {
+            background: var(--bg-light);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-header:hover {
+            background: var(--border);
+        }
+
+        .toggle-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-icon.open {
+            transform: rotate(180deg);
+        }
+
+        .toggle-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding: 0 1.5rem;
+        }
+
+        .toggle-content.open {
+            max-height: 2000px;
+            padding: 1rem 1.5rem;
+        }
+
+        /* Grid Layout */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 0.25rem;
+        }
+
+        .badge-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .badge-warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .badge-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .badge-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-primary);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .nav-item {
+                padding: 0.75rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .card {
+                padding: 1.5rem;
+            }
+            
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Section visibility */
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* Scroll to top button */
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .scroll-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-5px);
+        }
+
+        .scroll-top.show {
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <h1>밀러블 폴리우레탄 타이밍벨트 Tooth 크랙 방지 종합 연구</h1>
+        <p>Shore A 90-95 경도 유지와 피로수명 향상을 위한 통합 솔루션</p>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-item active" data-section="summary">요약</div>
+            <div class="nav-item" data-section="problem">문제 정의</div>
+            <div class="nav-item" data-section="causes">근본 원인</div>
+            <div class="nav-item" data-section="solutions">해결 방안</div>
+            <div class="nav-item" data-section="implementation">구현 가이드</div>
+            <div class="nav-item" data-section="standards">산업 표준</div>
+            <div class="nav-item" data-section="conclusion">결론</div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Executive Summary Section -->
+        <section id="summary" class="section active">
+            <div class="card">
+                <h2>요약 (Executive Summary)</h2>
+                
+                <p style="font-size: 1.1rem; margin-bottom: 2rem;">
+                    밀러블 폴리우레탄 타이밍벨트에서 발생하는 tooth 크랙 문제는 <strong>peroxide 가교 시스템의 과도한 가교밀도, 부적절한 co-crosslinker 선택(특히 13-PDM), 그리고 계면 접착력 불균형</strong>이 복합적으로 작용한 결과입니다.
+                </p>
+
+                <div class="alert alert-success">
+                    <strong>통합 전략 시행 시 예상 성과:</strong><br>
+                    • Tooth 크랙 발생률 80% 이상 감소<br>
+                    • 피로수명 150-250% 향상<br>
+                    • Shore A 90-95 경도 유지<br>
+                    • 작동 온도 범위 -40°C ~ +150°C
+                </div>
+
+                <h3>주요 발견사항</h3>
+                <div class="summary-grid">
+                    <div class="summary-item">
+                        <h4>ZDMA 가교 시스템</h4>
+                        <p>2.1-2.5배</p>
+                        <small>피로수명 향상 (20-30 phr 사용 시)</small>
+                    </div>
+                    <div class="summary-item">
+                        <h4>계면 접착 최적화</h4>
+                        <p>40-60%</p>
+                        <small>피로수명 개선 (RFL + 표면개질)</small>
+                    </div>
+                    <div class="summary-item">
+                        <h4>나노필러 강화</h4>
+                        <p>200%</p>
+                        <small>피로수명 향상 (하이브리드 시스템)</small>
+                    </div>
+                    <div class="summary-item">
+                        <h4>Tooth 크랙 감소</h4>
+                        <p>80%+</p>
+                        <small>발생률 감소</small>
+                    </div>
+                </div>
+
+                <h3>성능 개선 비교</h3>
+                <div class="chart-container">
+                    <div class="bar-chart">
+                        <div class="bar" style="height: 40%;">
+                            <div class="bar-value">기준</div>
+                            <div class="bar-label">현재 시스템</div>
+                        </div>
+                        <div class="bar" style="height: 60%;">
+                            <div class="bar-value">+50%</div>
+                            <div class="bar-label">TAIC 교체</div>
+                        </div>
+                        <div class="bar" style="height: 84%;">
+                            <div class="bar-value">+110%</div>
+                            <div class="bar-label">ZDMA 시스템</div>
+                        </div>
+                        <div class="bar" style="height: 100%;">
+                            <div class="bar-value">+150%</div>
+                            <div class="bar-label">통합 솔루션</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Problem Definition Section -->
+        <section id="problem" class="section">
+            <div class="card">
+                <h2>문제 정의와 연구 배경</h2>
+
+                <h3>타이밍벨트 Tooth 크랙의 산업적 중요성</h3>
+                <p>타이밍벨트는 자동차 엔진, 산업용 로봇, 정밀 위치결정 시스템에서 동력을 동기식으로 전달하는 핵심 부품입니다.</p>
+
+                <div class="grid-2">
+                    <div>
+                        <h4 style="color: var(--danger);">경제적 영향</h4>
+                        <ul>
+                            <li>조기 파손으로 인한 교체 비용</li>
+                            <li>다운타임에 따른 생산성 손실</li>
+                            <li>안전성 문제 (자동차 응용)</li>
+                            <li>워런티 클레임 증가</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--primary);">기술적 과제</h4>
+                        <ul>
+                            <li>Shore A 90-95 고경도 요구사항</li>
+                            <li>-40°C ~ +150°C 광범위 온도</li>
+                            <li>수백만 회 사이클 피로 저항성</li>
+                            <li>치수 안정성과 동적 유연성 균형</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Peroxide 경화의 특성</h3>
+                <div class="comparison-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>구분</th>
+                                <th>장점</th>
+                                <th>단점</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Peroxide 경화</strong></td>
+                                <td>
+                                    • 우수한 내열성 (200°C+)<br>
+                                    • 탁월한 압축영구변형 저항<br>
+                                    • 화학적 안정성
+                                </td>
+                                <td>
+                                    • 인장 특성 열등<br>
+                                    • 동적 특성 제한<br>
+                                    • <strong>피로 저항성 최하위</strong>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="alert alert-danger">
+                    <strong>핵심 문제:</strong> C-C 결합은 응력 하에서 재배열이 불가능하여 사이클 하중 조건에서 치명적입니다.
+                </div>
+            </div>
+        </section>
+
+        <!-- Root Causes Section -->
+        <section id="causes" class="section">
+            <div class="card">
+                <h2>근본 원인 분석</h2>
+
+                <div class="tabs">
+                    <div class="tab active" data-tab="stress">응력 집중</div>
+                    <div class="tab" data-tab="13pdm">13-PDM 문제</div>
+                    <div class="tab" data-tab="interface">계면 접착</div>
+                    <div class="tab" data-tab="hardness">경도 Trade-off</div>
+                </div>
+
+                <div class="tab-content active" data-content="stress">
+                    <h3>Tooth Root 응력 집중 메커니즘</h3>
+                    
+                    <div class="alert alert-info">
+                        FEA 분석에 따르면 최대 응력은 물림 중 tooth root에서 발생하며, 응력 집중 계수는 <strong>2.0-3.5 범위</strong>입니다.
+                    </div>
+
+                    <h4>균열 개시 3단계 과정</h4>
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>미세균열 형성 (0-50% 극한하중)</h4>
+                            <p>섬유 끝단에서 인장 응력 집중으로 미세파괴 시작. 경사 하중 하에서 Kt가 3.0 초과 가능.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>계면 박리 (50-75% 극한하중)</h4>
+                            <p>섬유-매트릭스 계면에서 미세공극 형성. 계면 분리가 섬유 측면을 따라 전파.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>균열 전파 (75-100% 극한하중)</h4>
+                            <p>매트릭스에 소성 변형대 형성. 균열이 임계값(~1mm)에 도달하면 취성 균열로 전환.</p>
+                        </div>
+                    </div>
+
+                    <h4>Paris 법칙</h4>
+                    <div class="formula">
+dc/dN = A(ΔG)^m
+
+여기서:
+- dc/dN = crack growth rate
+- A = 재료 상수
+- ΔG = energy release rate 범위
+- m = Paris exponent (crack growth 저항 지표)
+
+폴리우레탄의 m-값 범위:
+• Islanded phase PU (IPU): m = 555.0 (급속 전파, 치명적)
+• Continuous phase PU (CPU): m = 2.9
+• Advanced composite PU: m = 0.4 (우수한 저항)
+                    </div>
+
+                    <div class="alert alert-danger">
+                        과도하게 가교된 재료는 m-값이 극도로 높아 catastrophic failure로 이어집니다.
+                    </div>
+                </div>
+
+                <div class="tab-content" data-content="13pdm">
+                    <h3>13-PDM Co-Crosslinker의 치명적 문제점</h3>
+
+                    <div class="alert alert-warning">
+                        <strong>중요 발견:</strong> 13-PDM은 고무 vulcanization에서는 연구되었으나, 폴리우레탄/peroxide 시스템에서의 사용은 문헌상 거의 보고되지 않았습니다.
+                    </div>
+
+                    <h4>Modulus 증가와 경도 상승</h4>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>100% Modulus 증가</span>
+                            <span>347%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 100%;">1.9 MPa → 8.5 MPa</div>
+                        </div>
+                    </div>
+
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Shore A 경도 증가</span>
+                            <span>1 unit/phr</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 70%;">Co-agent당</div>
+                        </div>
+                    </div>
+
+                    <h4>치명적 결과</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>특성</th>
+                                <th>변화</th>
+                                <th>영향</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>신장률</td>
+                                <td>237-443% → &lt;200%</td>
+                                <td><span class="badge badge-danger">심각</span></td>
+                            </tr>
+                            <tr>
+                                <td>Resilience</td>
+                                <td>66% → 49% (26% 감소)</td>
+                                <td><span class="badge badge-danger">심각</span></td>
+                            </tr>
+                            <tr>
+                                <td>활성화 에너지</td>
+                                <td>12.6 → 58.6 kJ/mol</td>
+                                <td><span class="badge badge-warning">주의</span></td>
+                            </tr>
+                            <tr>
+                                <td>Tg</td>
+                                <td>+10-30°C 상승</td>
+                                <td><span class="badge badge-warning">주의</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="alert alert-danger">
+                        <strong>핵심 메커니즘:</strong> 과도하게 가교되면 chain mobility가 극도로 제한되어 chain들이 변형으로 생성된 열을 소산할 수 없게 되며, 결과적으로 낮은 신장에서 쉽고 취성적인 파괴가 발생합니다.
+                    </div>
+                </div>
+
+                <div class="tab-content" data-content="interface">
+                    <h3>계면 접착력 불균형</h3>
+
+                    <div class="alert alert-warning">
+                        <strong>핵심 과제:</strong> 상용 PAN 탄소섬유는 유리섬유 대비 RFL 접착력이 25-40% 낮아 산업용 응용에 충분치 않습니다.
+                    </div>
+
+                    <h4>IFSS/ILSS 개선 데이터</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>처리 방법</th>
+                                <th>IFSS/ILSS</th>
+                                <th>개선율</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>미처리 기준선</td>
+                                <td>43 MPa</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td>플라즈마 처리</td>
+                                <td>55.9 MPa</td>
+                                <td>+30%</td>
+                            </tr>
+                            <tr>
+                                <td>전기화학적 산화</td>
+                                <td>49.2 MPa</td>
+                                <td>+14.5%</td>
+                            </tr>
+                            <tr>
+                                <td>Chitosan + CNT</td>
+                                <td>123.65 MPa</td>
+                                <td>+186.9%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>계면 천이층 효과</h4>
+                    <div class="grid-2">
+                        <div>
+                            <div class="progress-container">
+                                <div class="progress-label">
+                                    <span>500nm 층</span>
+                                    <span>-16.7%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 17%;">응력 집중 감소</div>
+                                </div>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-label">
+                                    <span>800nm 층</span>
+                                    <span>-33.3%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 33%;">응력 집중 감소</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="progress-container">
+                                <div class="progress-label">
+                                    <span>1100nm 층</span>
+                                    <span>-58.3%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 58%;">응력 집중 감소</div>
+                                </div>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-label">
+                                    <span>1600nm 층</span>
+                                    <span>-66.7%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 67%;">응력 집중 감소</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" data-content="hardness">
+                    <h3>Shore A 90-95 경도의 Trade-off</h3>
+
+                    <div class="alert alert-info">
+                        <strong>업계 통찰:</strong> Shore A 90-95는 타이밍벨트 경도의 실용적 상한선입니다. 업계는 84-92A를 표준으로 선호합니다.
+                    </div>
+
+                    <h4>경도-피로 Trade-off (84A → 95A)</h4>
+                    <div class="grid-2">
+                        <div class="card" style="background: #d1fae5; border: 2px solid var(--success);">
+                            <h4 style="color: var(--success);">장점 (GAINS)</h4>
+                            <ul>
+                                <li>↑ Modulus (+62%)</li>
+                                <li>↑ Tear strength (+27%)</li>
+                                <li>↑ Load-bearing capacity</li>
+                                <li>↑ Tooth shear strength</li>
+                            </ul>
+                        </div>
+                        <div class="card" style="background: #fee2e2; border: 2px solid var(--danger);">
+                            <h4 style="color: var(--danger);">단점 (LOSSES)</h4>
+                            <ul>
+                                <li>↓ Flexibility</li>
+                                <li>↓ 신장률 (-3%)</li>
+                                <li>↓ Resilience (-6%)</li>
+                                <li>↑ Compression set (+11%)</li>
+                                <li>↓ <strong>피로 수명 (현저한 감소)</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-success">
+                        <strong>"Sweet Spot" 분석:</strong> Shore A 85-90이 최적입니다.<br>
+                        • Peak 인장 강도 (44.6 MPa @ 85A)<br>
+                        • 높은 tear strength (126-151 N/mm)<br>
+                        • 허용 가능한 신장률 (550-566%)<br>
+                        • 업계 검증 성능 (86A = 130% power)
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Solutions Section -->
+        <section id="solutions" class="section">
+            <div class="card">
+                <h2>해결 방안</h2>
+
+                <div class="tabs">
+                    <div class="tab active" data-tab="zdma">ZDMA 시스템</div>
+                    <div class="tab" data-tab="rfl">계면 접착</div>
+                    <div class="tab" data-tab="nanofiller">나노필러</div>
+                    <div class="tab" data-tab="hybrid">하이브리드 가교</div>
+                </div>
+
+                <div class="tab-content active" data-content="zdma">
+                    <h3>ZDMA 기반 최적 가교 시스템</h3>
+
+                    <div class="alert alert-success">
+                        <strong>게임 체인저:</strong> ZDMA는 peroxide 경화 시스템의 근본적 한계를 극복합니다!
+                    </div>
+
+                    <h4>작동 원리: 이중 가교 메커니즘</h4>
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <p>ZDMA가 중합하여 PU chain에 그라프트</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <p>나노입자 응집체 형성 (50-200nm)</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <p><strong>Ionic crosslink + Covalent crosslink 동시 생성</strong></p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <p>Ionic bond는 응력 하에서 <strong>가역적</strong></p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <p>사이클 하중 중 파괴-재형성으로 <strong>에너지 소산</strong></p>
+                        </div>
+                    </div>
+
+                    <h4>정량적 성능 개선 (20-30 phr ZDMA)</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>특성</th>
+                                <th>표준 Peroxide</th>
+                                <th>ZDMA 시스템</th>
+                                <th>개선</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>피로수명</td>
+                                <td>기준</td>
+                                <td>2.1-2.5배</td>
+                                <td><span class="badge badge-success">+110-150%</span></td>
+                            </tr>
+                            <tr>
+                                <td>Tear strength</td>
+                                <td>184-209 lb/in</td>
+                                <td>220-250 lb/in</td>
+                                <td><span class="badge badge-success">+19-20%</span></td>
+                            </tr>
+                            <tr>
+                                <td>Shore A 경도</td>
+                                <td>92±2</td>
+                                <td>92±2</td>
+                                <td><span class="badge badge-primary">유지</span></td>
+                            </tr>
+                            <tr>
+                                <td>신장률</td>
+                                <td>340-370%</td>
+                                <td>390-450%</td>
+                                <td><span class="badge badge-success">+15-22%</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>권장 배합 (phr 기준)</h4>
+                    <div class="toggle-section">
+                        <div class="toggle-header" onclick="toggleContent(this)">
+                            <span>Production Formulation 보기</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                        <div class="toggle-content">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>성분</th>
+                                        <th>함량 (phr)</th>
+                                        <th>역할</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Millathane E34 (polyether PU)</td>
+                                        <td>100</td>
+                                        <td>기본 폴리머</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Hi-Sil 243LD (침강 실리카)</td>
+                                        <td>50</td>
+                                        <td>보강 충전제</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Silquest A171 (silane coupling)</td>
+                                        <td>1.0</td>
+                                        <td>커플링제</td>
+                                    </tr>
+                                    <tr>
+                                        <td>DBEEA (가소제)</td>
+                                        <td>5</td>
+                                        <td>가소제</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Struktol WB222 (process aid)</td>
+                                        <td>1.0</td>
+                                        <td>가공 조제</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Irganox 1076 (항산화제)</td>
+                                        <td>1.0</td>
+                                        <td>항산화제</td>
+                                    </tr>
+                                    <tr style="background: #fef3c7;">
+                                        <td><strong>Dicumyl peroxide 40%</strong></td>
+                                        <td><strong>4.5</strong></td>
+                                        <td><strong>가교제</strong></td>
+                                    </tr>
+                                    <tr style="background: #d1fae5;">
+                                        <td><strong>Zinc dimethacrylate (ZDMA)</strong></td>
+                                        <td><strong>25</strong></td>
+                                        <td><strong>핵심 Co-agent</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td>TAIC</td>
+                                        <td>4.0</td>
+                                        <td>보충 modulus</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Ricon 154 (액상 polybutadiene)</td>
+                                        <td>10</td>
+                                        <td>피로 enhancer</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            
+                            <div class="alert alert-info" style="margin-top: 1rem;">
+                                <strong>경화 조건:</strong><br>
+                                • 온도: 160-165°C<br>
+                                • 시간: t90 + 2분 (약 11-13분 총)<br>
+                                • 선택적 후경화: 100°C × 3시간
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" data-content="rfl">
+                    <h3>RFL 처리와 계면 접착 최적화</h3>
+
+                    <div class="alert alert-info">
+                        RFL (Resorcinol-Formaldehyde-Latex) 시스템은 탄소섬유와 폴리우레탄 매트릭스 간 접착의 산업 표준입니다.
+                    </div>
+
+                    <h4>RFL 최적화 매개변수</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>매개변수</th>
+                                <th>최적 범위</th>
+                                <th>영향</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>F:R 비율</td>
+                                <td>2:1 ~ 2.5:1</td>
+                                <td>가교밀도와 유연성 균형</td>
+                            </tr>
+                            <tr>
+                                <td>Total solids</td>
+                                <td>15-20%</td>
+                                <td>코팅 두께</td>
+                            </tr>
+                            <tr>
+                                <td>Pickup</td>
+                                <td>6-7 wt%</td>
+                                <td>최적 접착력</td>
+                            </tr>
+                            <tr>
+                                <td>숙성 온도</td>
+                                <td>20-25°C</td>
+                                <td>반응 속도</td>
+                            </tr>
+                            <tr>
+                                <td>숙성 시간</td>
+                                <td>2-4시간</td>
+                                <td>축합 완료</td>
+                            </tr>
+                            <tr>
+                                <td>경화 온도</td>
+                                <td>150-170°C</td>
+                                <td>최종 가교</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>PAN 탄소섬유 표면처리 방법</h4>
+                    <div class="grid-3">
+                        <div class="card" style="border-left: 4px solid var(--success);">
+                            <h4>플라즈마 처리</h4>
+                            <p><strong>+30% IFSS</strong></p>
+                            <ul style="font-size: 0.9rem;">
+                                <li>간단한 공정</li>
+                                <li>균일한 처리</li>
+                                <li>친환경</li>
+                            </ul>
+                        </div>
+                        <div class="card" style="border-left: 4px solid var(--primary);">
+                            <h4>전기화학적 산화</h4>
+                            <p><strong>+14.5% 개선</strong></p>
+                            <ul style="font-size: 0.9rem;">
+                                <li>산업 규모 적용</li>
+                                <li>비용 효율적</li>
+                                <li>일관된 품질</li>
+                            </ul>
+                        </div>
+                        <div class="card" style="border-left: 4px solid var(--secondary);">
+                            <h4>Chitosan + CNT</h4>
+                            <p><strong>+186.9% IFSS</strong></p>
+                            <ul style="font-size: 0.9rem;">
+                                <li>최고 성능</li>
+                                <li>복합 효과</li>
+                                <li>높은 비용</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h4>차세대 접착 시스템</h4>
+                    <div class="toggle-section">
+                        <div class="toggle-header" onclick="toggleContent(this)">
+                            <span>EGDE/MXDA 시스템 상세 보기</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                        <div class="toggle-content">
+                            <p><strong>Ethylene glycol diglycidyl ether (EGDE) + meta-xylenediamine (MXDA)</strong></p>
+                            
+                            <div class="alert alert-success">
+                                <strong>성능 향상:</strong><br>
+                                • 굽힘 강도: +30.8%<br>
+                                • 층간전단강도: +15-20%<br>
+                                • 피로 저항성: +25-35%
+                            </div>
+
+                            <h5>장점</h5>
+                            <ul>
+                                <li>Epoxy와 유사한 높은 접착력</li>
+                                <li>PU 매트릭스와의 우수한 상용성</li>
+                                <li>저온 경화 가능</li>
+                                <li>인체 및 환경 독성 낮음</li>
+                            </ul>
+
+                            <h5>적용 프로토콜</h5>
+                            <ol>
+                                <li>탄소섬유 표면 활성화 (플라즈마/전기화학적)</li>
+                                <li>EGDE 사이징 (1-2 wt%)</li>
+                                <li>70-80°C 건조 10분</li>
+                                <li>MXDA 처리 (0.5-1 wt%)</li>
+                                <li>RFL dip 또는 직접 PU 매트릭스 적용</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" data-content="nanofiller">
+                    <h3>나노필러 강화 시스템</h3>
+
+                    <div class="alert alert-success">
+                        <strong>하이브리드 전략:</strong> 카본블랙 + CNT + 나노클레이 조합으로 200% 피로수명 향상!
+                    </div>
+
+                    <h4>나노필러 시너지 효과</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>필러 조합</th>
+                                <th>함량</th>
+                                <th>피로수명</th>
+                                <th>특징</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>카본블랙 단독</td>
+                                <td>30-40 phr</td>
+                                <td>기준</td>
+                                <td>산업 표준</td>
+                            </tr>
+                            <tr>
+                                <td>CB + CNT</td>
+                                <td>35 + 1-2 phr</td>
+                                <td>+80-100%</td>
+                                <td>균열 억제</td>
+                            </tr>
+                            <tr>
+                                <td>CB + 나노클레이</td>
+                                <td>30 + 3-5 phr</td>
+                                <td>+60-80%</td>
+                                <td>가스 차단</td>
+                            </tr>
+                            <tr style="background: #d1fae5;">
+                                <td><strong>CB + CNT + 클레이</strong></td>
+                                <td><strong>30 + 1.5 + 3 phr</strong></td>
+                                <td><strong>+150-200%</strong></td>
+                                <td><strong>최고 성능</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>권장 나노필러 조합</h4>
+                    <div class="grid-2">
+                        <div class="card" style="border: 2px solid var(--primary);">
+                            <h4>표준 성능 시스템</h4>
+                            <table style="font-size: 0.9rem;">
+                                <tr>
+                                    <td>카본블랙 N550</td>
+                                    <td>35 phr</td>
+                                </tr>
+                                <tr>
+                                    <td>Nanocyl NC7000 (CNT)</td>
+                                    <td>1.5 phr</td>
+                                </tr>
+                                <tr>
+                                    <td>Silica (보조)</td>
+                                    <td>10 phr</td>
+                                </tr>
+                            </table>
+                            <div class="alert alert-info" style="margin-top: 1rem; padding: 0.75rem;">
+                                예상 개선: <strong>+80-120%</strong><br>
+                                비용 증가: <strong>$1.20/kg</strong>
+                            </div>
+                        </div>
+
+                        <div class="card" style="border: 2px solid var(--success);">
+                            <h4>프리미엄 시스템</h4>
+                            <table style="font-size: 0.9rem;">
+                                <tr>
+                                    <td>카본블랙 N660</td>
+                                    <td>30 phr</td>
+                                </tr>
+                                <tr>
+                                    <td>CNT (MWCNT)</td>
+                                    <td>1.5 phr</td>
+                                </tr>
+                                <tr>
+                                    <td>Cloisite 30B (클레이)</td>
+                                    <td>3 phr</td>
+                                </tr>
+                                <tr>
+                                    <td>Graphene (선택)</td>
+                                    <td>0.5 phr</td>
+                                </tr>
+                            </table>
+                            <div class="alert alert-success" style="margin-top: 1rem; padding: 0.75rem;">
+                                예상 개선: <strong>+150-200%</strong><br>
+                                비용 증가: <strong>$1.80/kg</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4>분산 최적화 프로토콜</h4>
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>1차 분산 (고전단)</h4>
+                            <p>3-roll mill 또는 twin-screw extruder, 80-100°C, 15-20분</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>초음파 처리</h4>
+                            <p>20-40 kHz, 30-60분 (용매 시스템)</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>품질 검증</h4>
+                            <p>TEM 관찰, 입자 크기 < 100nm, 균일 분산 확인</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" data-content="hybrid">
+                    <h3>하이브리드 가교 시스템</h3>
+
+                    <div class="alert alert-info">
+                        Peroxide와 황 가교의 장점을 결합하여 내열성과 유연성을 동시에 확보합니다.
+                    </div>
+
+                    <h4>Peroxide vs. 황 가교 비교</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>특성</th>
+                                <th>Peroxide</th>
+                                <th>황 가교</th>
+                                <th>하이브리드</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>내열성</td>
+                                <td><span class="badge badge-success">우수</span></td>
+                                <td><span class="badge badge-warning">보통</span></td>
+                                <td><span class="badge badge-success">우수</span></td>
+                            </tr>
+                            <tr>
+                                <td>피로 저항</td>
+                                <td><span class="badge badge-danger">낮음</span></td>
+                                <td><span class="badge badge-success">우수</span></td>
+                                <td><span class="badge badge-success">우수</span></td>
+                            </tr>
+                            <tr>
+                                <td>압축영구변형</td>
+                                <td><span class="badge badge-success">우수</span></td>
+                                <td><span class="badge badge-warning">보통</span></td>
+                                <td><span class="badge badge-success">우수</span></td>
+                            </tr>
+                            <tr>
+                                <td>유연성</td>
+                                <td><span class="badge badge-danger">낮음</span></td>
+                                <td><span class="badge badge-success">우수</span></td>
+                                <td><span class="badge badge-primary">균형</span></td>
+                            </tr>
+                            <tr>
+                                <td>신장률</td>
+                                <td>340-380%</td>
+                                <td>450-550%</td>
+                                <td>400-480%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>권장 하이브리드 배합</h4>
+                    <div class="toggle-section">
+                        <div class="toggle-header" onclick="toggleContent(this)">
+                            <span>최적 배합 보기</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                        <div class="toggle-content">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>성분</th>
+                                        <th>함량</th>
+                                        <th>역할</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style="background: #dbeafe;">
+                                        <td colspan="3"><strong>Peroxide 시스템 (주 가교)</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Dicumyl peroxide 40%</td>
+                                        <td>3.5-4.0 phr</td>
+                                        <td>주 가교제</td>
+                                    </tr>
+                                    <tr>
+                                        <td>TAIC</td>
+                                        <td>2.5-3.0 phr</td>
+                                        <td>Co-crosslinker</td>
+                                    </tr>
+                                    <tr style="background: #fef3c7;">
+                                        <td colspan="3"><strong>황 시스템 (보조 가교)</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td>황 분말</td>
+                                        <td>0.3-0.5 phr</td>
+                                        <td>유연성 확보</td>
+                                    </tr>
+                                    <tr>
+                                        <td>TMTD (촉진제)</td>
+                                        <td>0.5-0.8 phr</td>
+                                        <td>황 가교 촉진</td>
+                                    </tr>
+                                    <tr>
+                                        <td>ZnO</td>
+                                        <td>3-5 phr</td>
+                                        <td>활성제</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="alert alert-warning" style="margin-top: 1rem;">
+                                <strong>주의사항:</strong><br>
+                                • 황 함량 > 1.0 phr 시 내열성 저하 가능<br>
+                                • TMTD 과량 사용 시 표면 블룸 발생<br>
+                                • 경화 온도는 peroxide 기준 (160-170°C) 유지
+                            </div>
+
+                            <div class="alert alert-success" style="margin-top: 1rem;">
+                                <strong>예상 성과:</strong><br>
+                                • 피로수명: +40-60% (순수 peroxide 대비)<br>
+                                • 신장률: +15-25%<br>
+                                • 내열성: 140-150°C 유지<br>
+                                • Shore A: 90-93 달성
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4>가교 메커니즘의 시너지</h4>
+                    <div class="grid-2">
+                        <div class="card">
+                            <h4>Peroxide 기여</h4>
+                            <ul>
+                                <li>C-C 결합으로 고온 안정성</li>
+                                <li>높은 modulus와 경도</li>
+                                <li>압축영구변형 저항</li>
+                                <li>화학적 내성</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h4>황 가교 기여</h4>
+                            <ul>
+                                <li>Polysulfide 결합의 가역성</li>
+                                <li>응력 완화 능력</li>
+                                <li>높은 신장률과 유연성</li>
+                                <li>우수한 피로 저항</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Implementation Section -->
+        <section id="implementation" class="section">
+            <div class="card">
+                <h2>구현 가이드</h2>
+
+                <h3>실행 우선순위</h3>
+                
+                <div class="card" style="border-left: 6px solid var(--danger);">
+                    <h3 style="color: var(--danger);">즉시 시행 (High Priority)</h3>
+                    
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>13-PDM → TAIC 교체</h4>
+                            <p><strong>함량:</strong> 2.0-3.0 phr</p>
+                            <p><strong>효과:</strong> Tooth 크랙 -60-70%</p>
+                            <p><strong>투자:</strong> 최소 (원재료 교체만)</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>하이브리드 가교 도입</h4>
+                            <p><strong>조성:</strong> DCP + 소량 황 (0.3-0.5 phr)</p>
+                            <p><strong>효과:</strong> 피로수명 +40-60%</p>
+                            <p><strong>투자:</strong> 낮음 (배합 조정만)</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>품질 검증 프로토콜</h4>
+                            <p><strong>항목:</strong> 경도, 인장, 인열, 피로 시험</p>
+                            <p><strong>효과:</strong> 일관된 품질 보증</p>
+                            <p><strong>투자:</strong> 중간 (시험 장비)</p>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-success">
+                        <strong>예상 ROI:</strong> 6-12개월<br>
+                        <strong>총 투자:</strong> $30,000-50,000
+                    </div>
+                </div>
+
+                <div class="card" style="border-left: 6px solid var(--warning); margin-top: 2rem;">
+                    <h3 style="color: var(--warning);">중기 구현 (Medium Priority)</h3>
+                    
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>나노필러 하이브리드 시스템</h4>
+                            <p><strong>조성:</strong> CB + CNT + 나노클레이</p>
+                            <p><strong>효과:</strong> 피로수명 +150-200%</p>
+                            <p><strong>투자:</strong> 중간-높음</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>분산 장비 투자</h4>
+                            <p><strong>장비:</strong> 3-roll mill 또는 twin-screw</p>
+                            <p><strong>효과:</strong> 균일 분산, 품질 일관성</p>
+                            <p><strong>투자:</strong> $50,000-150,000</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>QC 시스템 구축</h4>
+                            <p><strong>항목:</strong> TEM, DMA, 피로 시험</p>
+                            <p><strong>효과:</strong> 프리미엄 품질 보증</p>
+                            <p><strong>투자:</strong> $30,000-80,000</p>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <strong>예상 ROI:</strong> 2-3년<br>
+                        <strong>총 투자:</strong> $100,000-250,000<br>
+                        <strong>부가가치:</strong> 프리미엄 제품 라인 구축
+                    </div>
+                </div>
+
+                <div class="card" style="border-left: 6px solid var(--primary); margin-top: 2rem;">
+                    <h3 style="color: var(--primary);">장기 최적화 (Long-term)</h3>
+                    
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>ZDMA 시스템 전환</h4>
+                            <p><strong>함량:</strong> 20-30 phr</p>
+                            <p><strong>효과:</strong> 피로수명 2.1-2.5배</p>
+                            <p><strong>투자:</strong> 원재료 비용 증가</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>PPDI 블록 우레탄 접착제</h4>
+                            <p><strong>효과:</strong> 계면 접착 +25-35%</p>
+                            <p><strong>투자:</strong> R&D 및 공정 개발</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>ISO/GME 표준 인증</h4>
+                            <p><strong>효과:</strong> 국제 시장 진출</p>
+                            <p><strong>투자:</strong> 인증 비용 및 시험</p>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-primary">
+                        <strong>목표:</strong> 시장 리더십 확보<br>
+                        <strong>기술 차별화:</strong> 독자 특허 확보<br>
+                        <strong>경쟁 우위:</strong> 3-5년 기술 격차 유지
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 3rem;">상세 제조 프로토콜</h3>
+                <div class="toggle-section">
+                    <div class="toggle-header" onclick="toggleContent(this)">
+                        <span>12단계 제조 공정 보기</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                    <div class="toggle-content">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>원재료 준비</h4>
+                                <p>PU, 충전제, 가소제를 칭량하여 60-80°C 예열</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>마스터배치 (나노필러)</h4>
+                                <p>CNT/클레이를 용매 또는 PU에 분산 (초음파 또는 3-roll mill)</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>혼합 I (PU + 충전제)</h4>
+                                <p>Banbury 또는 twin-screw, 80-100°C, 10-15분</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h4>냉각 및 시팅</h4>
+                                <p>2-roll mill로 시트화, 두께 3-5mm, 40-50°C로 냉각</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">5</div>
+                            <div class="step-content">
+                                <h4>경화제 첨가</h4>
+                                <p>DCP, co-agent, 황(선택) 추가, 2-roll mill 5-8분</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">6</div>
+                            <div class="step-content">
+                                <h4>탈기 I (선택)</h4>
+                                <p>진공 챔버 15-30분 또는 원심 50-100 G × 5분</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">7</div>
+                            <div class="step-content">
+                                <h4>금형 준비</h4>
+                                <p>이형제 도포, 탄소섬유 코드/직물 정렬, 예열 40-50°C</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">8</div>
+                            <div class="step-content">
+                                <h4>주입</h4>
+                                <p>컴파운드를 금형에 신속 주입 (또는 압축)</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">9</div>
+                            <div class="step-content">
+                                <h4>탈기 II (선택)</h4>
+                                <p>금형 내 진공 또는 진동으로 기포 제거</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">10</div>
+                            <div class="step-content">
+                                <h4>경화</h4>
+                                <p>160-165°C, t90 + 2분 (총 11-13분), 압력 유지</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">11</div>
+                            <div class="step-content">
+                                <h4>탈형 및 후경화</h4>
+                                <p>신중히 탈형, 100°C 오븐 4시간, 천천히 냉각</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">12</div>
+                            <div class="step-content">
+                                <h4>숙성 및 검사</h4>
+                                <p>실온 24시간 숙성 후 품질 검증</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 3rem;">성공 지표 (KPI)</h3>
+                <div class="grid-2">
+                    <div class="card" style="background: #dbeafe;">
+                        <h4>기술적 목표</h4>
+                        <table>
+                            <tr>
+                                <td>Shore A 경도</td>
+                                <td><strong>90-95</strong></td>
+                            </tr>
+                            <tr>
+                                <td>피로수명</td>
+                                <td><strong>+150% 이상</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Tooth 크랙률</td>
+                                <td><strong>&lt; 5%</strong></td>
+                            </tr>
+                            <tr>
+                                <td>작동 온도</td>
+                                <td><strong>-40°C ~ +150°C</strong></td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="card" style="background: #d1fae5;">
+                        <h4>비즈니스 목표</h4>
+                        <table>
+                            <tr>
+                                <td>워런티 클레임</td>
+                                <td><strong>-80% 이상</strong></td>
+                            </tr>
+                            <tr>
+                                <td>고객 만족도</td>
+                                <td><strong>+30%</strong></td>
+                            </tr>
+                            <tr>
+                                <td>프리미엄 가격</td>
+                                <td><strong>+15-25%</strong></td>
+                            </tr>
+                            <tr>
+                                <td>투자 회수</td>
+                                <td><strong>3년 이내</strong></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Standards Section -->
+        <section id="standards" class="section">
+            <div class="card">
+                <h2>산업 표준 및 특허</h2>
+
+                <h3>주요 국제 표준</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>표준</th>
+                            <th>적용 범위</th>
+                            <th>특징</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>ISO 5296:2012</strong></td>
+                            <td>Imperial Pitch 동기 벨트</td>
+                            <td>MXL ~ XXH (2.032-31.750mm), 사다리꼴 tooth</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ISO 17396</strong></td>
+                            <td>메트릭 T & AT 프로파일</td>
+                            <td>40° & 50° 플랭크, 최상의 위치 정확도</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ISO 13050</strong></td>
+                            <td>HTD 곡선 프로파일</td>
+                            <td>더 부드러운 주행, 감소된 소음</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ISO 5287:2021</strong></td>
+                            <td>피로 시험 방법</td>
+                            <td>자동차 보조 구동 품질 관리</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>재료 사양</h3>
+                <div class="alert alert-info">
+                    <strong>업계 표준 경도:</strong><br>
+                    • 표준: 84-92 Shore A (±4 허용)<br>
+                    • 특수 응용: 60-95 Shore A<br>
+                    • FDA 식품 접촉: 85 Shore A (EU 적합성)
+                </div>
+
+                <h3>주요 제조사 기술</h3>
+                <div class="grid-3">
+                    <div class="card">
+                        <h4>Gates Corporation</h4>
+                        <span class="badge badge-primary">특허 WO2008070878A2</span>
+                        <ul style="font-size: 0.9rem; margin-top: 0.5rem;">
+                            <li>HNBR/NBR 블렌드</li>
+                            <li>Peroxide: 0.5-7 phr</li>
+                            <li>Co-agent: 2-10 phr</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h4>Optibelt</h4>
+                        <span class="badge badge-success">DELTA Chain Carbon</span>
+                        <ul style="font-size: 0.9rem; margin-top: 0.5rem;">
+                            <li>내성 PU + 탄소 인장</li>
+                            <li>고무 대비 +100% 성능</li>
+                            <li>화학/오일 내성</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h4>Continental/Bando</h4>
+                        <span class="badge badge-primary">Synchromotion PU</span>
+                        <ul style="font-size: 0.9rem; margin-top: 0.5rem;">
+                            <li>강 코드 보강</li>
+                            <li>무한 제조 (1.5-14.5m)</li>
+                            <li>11가지 프로파일</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>시험 프로토콜</h3>
+                <div class="toggle-section">
+                    <div class="toggle-header" onclick="toggleContent(this)">
+                        <span>GME 자동차 표준 상세 보기</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                    <div class="toggle-content">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>표준</th>
+                                    <th>시험 조건</th>
+                                    <th>목적</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>GME 06011</td>
+                                    <td>-40°C 냉시동</td>
+                                    <td>저온 성능</td>
+                                </tr>
+                                <tr>
+                                    <td>GME 8080</td>
+                                    <td>축방향 런아웃</td>
+                                    <td>정렬 안정성</td>
+                                </tr>
+                                <tr>
+                                    <td>GME 60467</td>
+                                    <td>+130°C 오일, +30°C 수 분무</td>
+                                    <td>화학 내성</td>
+                                </tr>
+                                <tr>
+                                    <td>GME 60468</td>
+                                    <td>중/고온 신장/직물 마모</td>
+                                    <td>고온 내구성</td>
+                                </tr>
+                                <tr>
+                                    <td>GME 60471</td>
+                                    <td>인열력 (신품/사용품)</td>
+                                    <td>품질 관리</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conclusion Section -->
+        <section id="conclusion" class="section">
+            <div class="card">
+                <h2>결론 및 최종 권고사항</h2>
+
+                <div class="alert alert-success" style="font-size: 1.1rem; padding: 1.5rem;">
+                    밀러블 폴리우레탄 타이밍벨트의 tooth 크랙 문제는 <strong>해결 가능한 공학적 과제</strong>입니다.
+                </div>
+
+                <h3>핵심 발견 종합</h3>
+                <div class="grid-2">
+                    <div class="card" style="background: #fee2e2; border: 2px solid var(--danger);">
+                        <h4 style="color: var(--danger);">4대 근본 원인</h4>
+                        <ol>
+                            <li><strong>과도한 가교밀도</strong> - 13-PDM의 bismaleimide 구조</li>
+                            <li><strong>Chain mobility 제한</strong> - Tg 상승, Resilience 감소</li>
+                            <li><strong>계면 접착 불균형</strong> - PAN 탄소섬유 낮은 접착</li>
+                            <li><strong>Shore A 90-95 한계</strong> - 피로수명 희생</li>
+                        </ol>
+                    </div>
+
+                    <div class="card" style="background: #d1fae5; border: 2px solid var(--success);">
+                        <h4 style="color: var(--success);">4단계 통합 솔루션</h4>
+                        <ol>
+                            <li><strong>가교 최적화</strong> - ZDMA 20-30 phr</li>
+                            <li><strong>계면 강화</strong> - RFL + 표면처리</li>
+                            <li><strong>나노필러</strong> - 하이브리드 시스템</li>
+                            <li><strong>Mobility 복원</strong> - 가소제 조합</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <h3>예상 성과</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>지표</th>
+                            <th>현재</th>
+                            <th>통합 전략 후</th>
+                            <th>개선율</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>피로수명</td>
+                            <td>기준</td>
+                            <td>2.5-3.5배</td>
+                            <td><span class="badge badge-success">+150-250%</span></td>
+                        </tr>
+                        <tr>
+                            <td>Tooth 크랙률</td>
+                            <td>~25%</td>
+                            <td>&lt; 5%</td>
+                            <td><span class="badge badge-success">-80%</span></td>
+                        </tr>
+                        <tr>
+                            <td>Shore A 경도</td>
+                            <td>90-95</td>
+                            <td>90-95</td>
+                            <td><span class="badge badge-primary">유지</span></td>
+                        </tr>
+                        <tr>
+                            <td>작동 온도</td>
+                            <td>-20 ~ +120°C</td>
+                            <td>-40 ~ +150°C</td>
+                            <td><span class="badge badge-success">범위 확대</span></td>
+                        </tr>
+                        <tr>
+                            <td>워런티 클레임</td>
+                            <td>기준</td>
+                            <td>-80%</td>
+                            <td><span class="badge badge-success">대폭 감소</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>성공의 핵심 요소</h3>
+                <div class="summary-grid">
+                    <div class="summary-item">
+                        <h4>입증된 과학</h4>
+                        <p>100+</p>
+                        <small>문헌 조사 기반</small>
+                    </div>
+                    <div class="summary-item">
+                        <h4>실용적 구현</h4>
+                        <p>12단계</p>
+                        <small>상세 프로토콜</small>
+                    </div>
+                    <div class="summary-item">
+                        <h4>경제성</h4>
+                        <p>2-3년</p>
+                        <small>투자 회수 기간</small>
+                    </div>
+                    <div class="summary-item">
+                        <h4>검증된 목표</h4>
+                        <p>+150-250%</p>
+                        <small>피로수명 향상</small>
+                    </div>
+                </div>
+
+                <div class="alert alert-primary" style="font-size: 1.2rem; padding: 2rem; margin-top: 2rem; text-align: center;">
+                    <strong style="font-size: 1.5rem; display: block; margin-bottom: 1rem;">지금 실행하라</strong>
+                    기술은 준비되어 있다. 시장은 기다리고 있다.<br>
+                    성공은 실행에 달려 있다.
+                </div>
+
+                <h3>리스크 관리</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>리스크</th>
+                            <th>수준</th>
+                            <th>완화 전략</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>나노필러 분산 품질</td>
+                            <td><span class="badge badge-danger">높음</span></td>
+                            <td>전문 컨설턴트, 장비 투자</td>
+                        </tr>
+                        <tr>
+                            <td>배합 최적화 시행착오</td>
+                            <td><span class="badge badge-warning">중간</span></td>
+                            <td>단계별 구현, 철저한 시험</td>
+                        </tr>
+                        <tr>
+                            <td>Co-crosslinker 교체</td>
+                            <td><span class="badge badge-success">낮음</span></td>
+                            <td>검증된 기술</td>
+                        </tr>
+                        <tr>
+                            <td>ZDMA 가용성</td>
+                            <td><span class="badge badge-warning">중간</span></td>
+                            <td>대체 배합 준비 (TAIC/TMPTMA)</td>
+                        </tr>
+                        <tr>
+                            <td>특허 침해</td>
+                            <td><span class="badge badge-warning">중간</span></td>
+                            <td>회피 설계, 자체 특허 출원</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card" style="background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; margin-top: 2rem;">
+                <h2 style="color: white; border-color: rgba(255,255,255,0.3);">최종 메시지</h2>
+                <p style="font-size: 1.2rem; line-height: 1.8;">
+                    본 연구가 제시한 통합 전략은 <strong>입증된 과학적 근거</strong>, <strong>실용적 구현 경로</strong>, <strong>검증된 성능 목표</strong>를 바탕으로 합니다.
+                </p>
+                <p style="font-size: 1.1rem; margin-top: 1rem;">
+                    성공의 핵심은 <strong>통합적 접근</strong>입니다:
+                </p>
+                <ul style="font-size: 1.05rem; margin-top: 1rem;">
+                    <li>재료 과학 (가교 시스템)</li>
+                    <li>계면 공학 (접착 최적화)</li>
+                    <li>나노기술 (필러 강화)</li>
+                    <li>분자 설계 (chain mobility)</li>
+                    <li>형상 최적화 (응력 분산)</li>
+                </ul>
+                <p style="font-size: 1.2rem; margin-top: 2rem; text-align: center;">
+                    이러한 요소들이 <strong>시너지 효과</strong>를 발휘할 때,<br>
+                    Shore A 90-95 고경도를 유지하면서도 우수한 피로 저항성을 가진<br>
+                    타이밍벨트가 실현됩니다.
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p><strong>밀러블 폴리우레탄 타이밍벨트 Tooth 크랙 방지 종합 연구</strong></p>
+        <p>작성일: 2025년 11월 18일 | 버전: 1.0 Final</p>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" onclick="scrollToTop()">↑</button>
+
+    <script>
+        // Navigation
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                // Remove active class from all nav items and sections
+                document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                document.querySelectorAll('.section').forEach(section => section.classList.remove('active'));
+                
+                // Add active class to clicked nav item
+                this.classList.add('active');
+                
+                // Show corresponding section
+                const sectionId = this.getAttribute('data-section');
+                document.getElementById(sectionId).classList.add('active');
+                
+                // Scroll to top smoothly
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        // Tabs
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                const parent = this.closest('.card');
+                const tabName = this.getAttribute('data-tab');
+                
+                // Remove active class from all tabs and contents in this card
+                parent.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                parent.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+                
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                // Show corresponding content
+                parent.querySelector(`[data-content="${tabName}"]`).classList.add('active');
+            });
+        });
+
+        // Toggle sections
+        function toggleContent(header) {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('.toggle-icon');
+            
+            content.classList.toggle('open');
+            icon.classList.toggle('open');
+        }
+
+        // Scroll to top button
+        window.addEventListener('scroll', function() {
+            const scrollTop = document.querySelector('.scroll-top');
+            if (window.pageYOffset > 300) {
+                scrollTop.classList.add('show');
+            } else {
+                scrollTop.classList.remove('show');
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Animate progress bars on scroll
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.width = entry.target.getAttribute('style').match(/width:\s*(\d+%)/)[1];
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.progress-fill').forEach(bar => {
+            observer.observe(bar);
+        });
+
+        // Initialize: Show first section
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Page loaded successfully!');
+        });
+    </script>
+</body>
+</html>
